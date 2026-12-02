@@ -9,7 +9,7 @@ It explores how sensitive information can be securely removed from storage media
 The main objective is to understand media sanitization methods, evaluate their effectiveness for USB flash drives, and identify appropriate procedures for protecting confidential information.
 
 ## Technical Explanation
-The report covers:
+The report covers: 
 
 - NIST SP 800-88 Rev. 2 requirements and recommendations.
 - Comparison of Clear, Purge, and Destroy methods.

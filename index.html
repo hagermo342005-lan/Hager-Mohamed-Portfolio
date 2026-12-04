@@ -2,921 +2,1622 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hager Mohamed's Cybersecurity and Digital Forensics Portfolio.">
-  <meta name="theme-color" content="#ffffff">
-
-  <title>Hager Mohamed | Cybersecurity Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --olive: #737c5b;
-      --olive-dark: #515b3e;
-      --olive-light: #eef0e8;
-      --cream: #f8f8f4;
-      --white: #ffffff;
-      --text: #292d25;
-      --muted: #777b70;
-      --border: #e8e9e2;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--white);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    header {
-      background: rgba(255,255,255,0.95);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-    }
-
-    nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--olive-dark);
-      letter-spacing: 1px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 27px;
-      align-items: center;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      transition: .3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--olive);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 25px;
-      color: var(--olive-dark);
-      cursor: pointer;
-    }
-
-    /* Hero */
-
-    .hero {
-      background: linear-gradient(115deg, #f8f9f5, #ffffff 70%);
-      padding: 105px 0 95px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--olive-dark);
-      background: var(--olive-light);
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(48px, 8vw, 78px);
-      line-height: 1.13;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 span {
-      color: var(--olive);
-    }
-
-    .hero h2 {
-      color: var(--olive-dark);
-      font-size: clamp(18px, 3vw, 25px);
-      font-weight: 500;
-      margin-bottom: 22px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 640px;
-      margin-bottom: 32px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 13px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 25px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: .3s;
-    }
-
-    .btn-primary {
-      background: var(--olive);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--olive-dark);
-      transform: translateY(-3px);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--olive);
-      color: var(--olive-dark);
-    }
-
-    .btn-outline:hover {
-      background: var(--olive-light);
-    }
-
-    /* General Sections */
-
-    section {
-      padding: 85px 0;
-      scroll-margin-top: 75px;
-    }
-
-    .section-label {
-      color: var(--olive);
-      font-size: 11px;
-      letter-spacing: 3px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(32px, 5vw, 43px);
-      margin-bottom: 18px;
-      font-weight: 600;
-    }
-
-    .section-description {
-      color: var(--muted);
-      max-width: 690px;
-      font-size: 15px;
-    }
-
-    /* About */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-      margin-top: 35px;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 17px;
-      font-size: 15px;
-    }
-
-    .about-card {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      padding: 32px;
-      border-radius: 12px;
-    }
-
-    .about-card h3 {
-      color: var(--olive-dark);
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      margin-bottom: 17px;
-    }
-
-    .about-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 9px 0;
-    }
-
-    /* Skills */
-
-    .skills {
-      background: var(--cream);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-      margin-top: 35px;
-    }
-
-    .skill-card {
-      background: white;
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: .3s;
-    }
-
-    .skill-card:hover {
-      border-color: var(--olive);
-      transform: translateY(-5px);
-    }
-
-    .skill-card .number {
-      color: var(--olive);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .skill-card h3 {
-      font-size: 17px;
-      margin: 10px 0;
-    }
-
-    .skill-card p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Projects */
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-top: 35px;
-    }
-
-    .project-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      background: white;
-      transition: .3s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 35px rgba(65,75,45,.08);
-      border-color: #c6cbb8;
-    }
-
-    .project-tag {
-      display: inline-block;
-      background: var(--olive-light);
-      color: var(--olive-dark);
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      width: fit-content;
-    }
-
-    .project-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      margin-bottom: 12px;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    /* Updated project links */
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-
-    .project-link {
-      color: var(--olive-dark);
-      font-size: 13px;
-      font-weight: 700;
-      transition: .3s;
-    }
-
-    .project-link:hover {
-      color: var(--olive);
-      text-decoration: underline;
-    }
-
-    /* Training */
-
-    .training {
-      background: var(--cream);
-    }
-
-    .training-list {
-      margin-top: 30px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .training-item {
-      background: white;
-      border: 1px solid var(--border);
-      padding: 20px;
-      border-radius: 9px;
-      font-size: 14px;
-    }
-
-    .training-item strong {
-      display: block;
-      color: var(--olive-dark);
-      margin-bottom: 4px;
-    }
-
-    .training-item span {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Contact */
-
-    .contact-box {
-      margin-top: 30px;
-      padding: 45px;
-      background: var(--olive-light);
-      border-radius: 13px;
-      text-align: center;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      margin: 15px auto 25px;
-      max-width: 550px;
-      font-size: 14px;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Footer */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Responsive */
-
-    @media (max-width: 760px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 22px 5%;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 17px;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .about-grid,
-      .projects-grid,
-      .training-list {
-        grid-template-columns: 1fr;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      section {
-        padding: 65px 0;
-      }
-
-      .contact-box {
-        padding: 30px 20px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hager Mohamed's Cybersecurity and Digital Forensics Portfolio.">
+<meta name="theme-color" content="#ffffff">
+<title>Hager Mohamed | Cybersecurity Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --olive:#737c5b;
+  --olive-dark:#515b3e;
+  --olive-light:#eef0e8;
+  --cream:#f8f8f4;
+  --white:#fff;
+  --text:#292d25;
+  --muted:#777b70;
+  --border:#e8e9e2;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:var(--text);
+  line-height:1.7;
+}
+
+a { color:inherit; text-decoration:none; }
+
+.container {
+  width:min(1100px,90%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(12px);
+}
+
+nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:700;
+  color:var(--olive-dark);
+  letter-spacing:1px;
+}
+
+.nav-links {
+  display:flex;
+  gap:27px;
+  align-items:center;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--olive); }
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:none;
+  font-size:25px;
+  color:var(--olive-dark);
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  background:linear-gradient(115deg,#f8f9f5,#fff 70%);
+  padding:105px 0 95px;
+  border-bottom:1px solid var(--border);
+}
+
+.hero-content { max-width:760px; }
+
+.eyebrow {
+  display:inline-block;
+  color:var(--olive-dark);
+  background:var(--olive-light);
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,78px);
+  line-height:1.13;
+  font-weight:600;
+  margin-bottom:12px;
+}
+
+.hero h1 span { color:var(--olive); }
+
+.hero h2 {
+  color:var(--olive-dark);
+  font-size:clamp(18px,3vw,25px);
+  font-weight:500;
+  margin-bottom:22px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:16px;
+  max-width:640px;
+  margin-bottom:32px;
+}
+
+.buttons { display:flex; gap:13px; flex-wrap:wrap; }
+
+.btn {
+  display:inline-block;
+  padding:13px 25px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.btn-primary { background:var(--olive); color:white; }
+
+.btn-primary:hover {
+  background:var(--olive-dark);
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  border:1px solid var(--olive);
+  color:var(--olive-dark);
+}
+
+.btn-outline:hover { background:var(--olive-light); }
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:85px 0;
+  scroll-margin-top:75px;
+}
+
+.section-label {
+  color:var(--olive);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,43px);
+  margin-bottom:18px;
+  font-weight:600;
+}
+
+.section-description {
+  color:var(--muted);
+  max-width:690px;
+  font-size:15px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+  margin-top:35px;
+}
+
+.about-text p {
+  color:var(--muted);
+  margin-bottom:17px;
+  font-size:15px;
+}
+
+.about-card {
+  background:var(--cream);
+  border:1px solid var(--border);
+  padding:32px;
+  border-radius:12px;
+}
+
+.about-card h3 {
+  color:var(--olive-dark);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:17px;
+}
+
+.about-card p {
+  color:var(--muted);
+  font-size:14px;
+  margin:9px 0;
+}
+
+/* SKILLS */
+
+.skills,.training { background:var(--cream); }
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:35px;
+}
+
+.skill-card {
+  background:white;
+  padding:25px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  transition:.3s;
+}
+
+.skill-card:hover {
+  border-color:var(--olive);
+  transform:translateY(-5px);
+}
+
+.skill-card .number {
+  color:var(--olive);
+  font-size:12px;
+  font-weight:700;
+}
+
+.skill-card h3 { font-size:17px; margin:10px 0; }
+
+.skill-card p { font-size:13px; color:var(--muted); }
+
+/* PROJECTS */
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  margin-top:35px;
+}
+
+.project-card {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:28px;
+  background:white;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.project-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 35px rgba(65,75,45,.08);
+  border-color:#c6cbb8;
+}
+
+.project-tag {
+  display:inline-block;
+  background:var(--olive-light);
+  color:var(--olive-dark);
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:16px;
+  width:fit-content;
+}
+
+.project-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.project-card p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.project-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:auto;
+  padding-top:8px;
+}
+
+.project-link {
+  color:var(--olive-dark);
+  font-size:13px;
+  font-weight:700;
+  border:0;
+  background:none;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.project-link:hover {
+  color:var(--olive);
+  text-decoration:underline;
+}
+
+/* TRAINING */
+
+.training-list {
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.training-item {
+  background:white;
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:9px;
+  font-size:14px;
+}
+
+.training-item strong {
+  display:block;
+  color:var(--olive-dark);
+  margin-bottom:4px;
+}
+
+.training-item span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  margin-top:30px;
+  padding:45px;
+  background:var(--olive-light);
+  border-radius:13px;
+  text-align:center;
+}
+
+.contact-box p {
+  color:var(--muted);
+  margin:15px auto 25px;
+  max-width:550px;
+  font-size:14px;
+}
+
+.contact-links {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* ACTIVITY DETAILS */
+
+#activityPage {
+  display:none;
+  min-height:75vh;
+  background:var(--cream);
+  padding:55px 0 80px;
+}
+
+.activity-container {
+  width:min(950px,90%);
+  margin:auto;
+}
+
+.activity-hero {
+  background:var(--olive-light);
+  padding:45px;
+  border-radius:14px;
+  margin-bottom:25px;
+}
+
+.activity-number {
+  color:var(--olive);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.activity-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.2;
+  margin:12px 0;
+}
+
+.activity-hero p {
+  color:var(--muted);
+  max-width:750px;
+}
+
+.activity-section {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:30px;
+  margin-bottom:20px;
+}
+
+.activity-section h2 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  color:var(--olive-dark);
+  margin-bottom:15px;
+}
+
+.activity-section h3 {
+  color:var(--olive-dark);
+  font-size:17px;
+  margin:20px 0 10px;
+}
+
+.activity-section p {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:13px;
+}
+
+.activity-section ul {
+  padding-left:23px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.activity-section li { margin-bottom:9px; }
+
+.activity-highlight {
+  background:var(--olive-light);
+  border-left:4px solid var(--olive);
+  padding:17px 20px;
+  border-radius:6px;
+  color:var(--olive-dark);
+  font-size:14px;
+  margin-top:18px;
+}
+
+.document-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+
+.document-link {
+  display:inline-block;
+  background:var(--olive);
+  color:white;
+  padding:12px 19px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.document-link:hover {
+  background:var(--olive-dark);
+  transform:translateY(-2px);
+}
+
+.back-button {
+  display:inline-block;
+  border:1px solid var(--olive);
+  color:var(--olive-dark);
+  background:white;
+  padding:12px 22px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  margin-bottom:25px;
+}
+
+.back-button:hover { background:var(--olive-light); }
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  .menu-toggle { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:22px 5%;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  .nav-links.active { display:flex; }
+
+  .hero { padding:75px 0; }
+
+  .about-grid,.projects-grid,.training-list {
+    grid-template-columns:1fr;
+  }
+
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+
+  section { padding:65px 0; }
+
+  .contact-box { padding:30px 20px; }
+
+  .activity-hero { padding:28px 22px; }
+
+  .activity-section { padding:23px; }
+}
+
+@media(max-width:420px) {
+  .skills-grid { grid-template-columns:1fr; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo" onclick="showHome()">HM.</a>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#home" class="logo">HM.</a>
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-        <button class="menu-toggle" id="menuToggle"
-          aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="showHome()">Home</a></li>
+        <li><a href="#about" onclick="showHome()">About</a></li>
+        <li><a href="#skills" onclick="showHome()">Skills</a></li>
+        <li><a href="#projects" onclick="showHome()">Projects</a></li>
+        <li><a href="#training" onclick="showHome()">Training</a></li>
+        <li><a href="#contact" onclick="showHome()">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#training">Training</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<!-- MAIN PORTFOLIO -->
+
+<div id="homeContent">
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">CYBERSECURITY PORTFOLIO</span>
+      <h1>Hello, I'm <span>Hager.</span></h1>
+      <h2>Cybersecurity Student | Digital Forensics</h2>
+      <p>
+        Exploring digital evidence, investigating security incidents,
+        and building practical technical skills through academic projects,
+        hands-on exercises, and continuous learning.
+      </p>
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
+<section id="about">
+  <div class="container">
+    <div class="section-label">ABOUT ME</div>
+    <h2 class="section-title">A little about my journey.</h2>
 
-    <!-- Hero Section -->
-
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-
-          <span class="eyebrow">CYBERSECURITY PORTFOLIO</span>
-
-          <h1>Hello, I'm <span>Hager.</span></h1>
-
-          <h2>Cybersecurity Student | Digital Forensics</h2>
-
-          <p>
-            Exploring digital evidence, investigating security incidents,
-            and building practical technical skills through academic projects,
-            hands-on exercises, and continuous learning.
-          </p>
-
-          <div class="buttons">
-            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-
-    <section id="about">
-      <div class="container">
-
-        <div class="section-label">ABOUT ME</div>
-        <h2 class="section-title">A little about my journey.</h2>
-
-        <div class="about-grid">
-
-          <div class="about-text">
-            <p>
-              I am a final-year student in the Cyber Security Department,
-              Faculty of Artificial Intelligence, Egyptian Russian University.
-            </p>
-
-            <p>
-              My academic journey focuses on cybersecurity, digital
-              forensics, network security, and technical investigation.
-              I enjoy analyzing digital artifacts, understanding security
-              incidents, and documenting findings with accuracy.
-            </p>
-
-            <p>
-              I believe in continuous learning, evidence-based analysis,
-              and developing practical skills through real technical work.
-            </p>
-          </div>
-
-          <div class="about-card">
-            <h3>Academic Background</h3>
-            <p><strong>University:</strong> Egyptian Russian University</p>
-            <p><strong>Faculty:</strong> Faculty of Artificial Intelligence</p>
-            <p><strong>Department:</strong> Cyber Security</p>
-            <p><strong>Field:</strong> Digital Forensics & Cybersecurity</p>
-            <p><strong>Academic Year:</strong> 2026–2027</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-
-    <section class="skills" id="skills">
-      <div class="container">
-
-        <div class="section-label">TECHNICAL EXPERTISE</div>
-        <h2 class="section-title">Skills & Technologies</h2>
-
-        <p class="section-description">
-          Tools and technologies explored through coursework,
-          training, and academic practice.
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a final-year student in the Cyber Security Department,
+          Faculty of Artificial Intelligence, Egyptian Russian University.
         </p>
-
-        <div class="skills-grid">
-
-          <div class="skill-card">
-            <span class="number">01</span>
-            <h3>Programming</h3>
-            <p>Python, HTML, CSS, JavaScript</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="number">02</span>
-            <h3>Digital Forensics</h3>
-            <p>Autopsy, FTK Imager, ExifTool</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="number">03</span>
-            <h3>Network Security</h3>
-            <p>Wireshark, Nmap, Cisco Networking</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="number">04</span>
-            <h3>Web Security</h3>
-            <p>Burp Suite, Web Application Security Fundamentals</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="number">05</span>
-            <h3>Operating Systems</h3>
-            <p>Linux, Windows, Command Line Fundamentals</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="number">06</span>
-            <h3>Cloud Computing</h3>
-            <p>AWS Academy Cloud Foundations & Networking</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-
-    <section id="projects">
-      <div class="container">
-
-        <div class="section-label">SELECTED WORK</div>
-        <h2 class="section-title">Academic Projects</h2>
-
-        <p class="section-description">
-          A collection of academic investigations, technical exercises,
-          and research-based projects.
+        <p>
+          My academic journey focuses on cybersecurity, digital forensics,
+          network security, and technical investigation. I enjoy analyzing
+          digital artifacts, understanding security incidents, and
+          documenting findings with accuracy.
         </p>
-
-        <div class="projects-grid">
-
-          <!-- Activity 01 -->
-
-          <article class="project-card">
-            <span class="project-tag">DIGITAL FORENSICS</span>
-            <h3>NICE Framework Analysis</h3>
-            <p>
-              Analysis of Digital Forensics work roles, Knowledge,
-              Skills, Tasks, and cybersecurity workforce competencies.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-1-NICE-Framework/Activity-1-NICE-FrameworkReport.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Full Report →
-              </a>
-            </div>
-          </article>
-
-          <!-- Activity 02 -->
-
-          <article class="project-card">
-            <span class="project-tag">FORENSIC EXAMINATION</span>
-            <h3>Image & Video Analysis</h3>
-            <p>
-              Practical examination of image and video metadata
-              using Autopsy and ExifTool, with documented findings.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-2-Digital-Forensics/Video-File-Analysis.pdf"
-                target="_blank" rel="noopener noreferrer">
-                Video Analysis Report →
-              </a>
-
-              <a class="project-link"
-                href="Activity-2-Digital-Forensics/Picture-File-Analysis.pdf"
-                target="_blank" rel="noopener noreferrer">
-                Picture Analysis Report →
-              </a>
-            </div>
-          </article>
-
-          <!-- Activity 03 -->
-
-          <article class="project-card">
-            <span class="project-tag">INCIDENT INVESTIGATION</span>
-            <h3>Digital Billboard Investigation</h3>
-            <p>
-              Research-based investigation of a reported digital
-              billboard incident, including evidence identification,
-              preservation planning, and technical hypotheses.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-3-Advertisement-Investigation/Activity%203%20Digital%20Forensic%20Investigation%20.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Investigation Report →
-              </a>
-
-              <a class="project-link"
-                href="Activity-3-Advertisement-Investigation/Activity-3-Investigation-Presentation.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Presentation →
-              </a>
-            </div>
-          </article>
-
-          <!-- Activity 04 -->
-
-          <article class="project-card">
-            <span class="project-tag">DATA SANITIZATION</span>
-            <h3>Flash Drive Sanitization</h3>
-            <p>
-              Review of secure data sanitization methods, including
-              Clear, Purge, and Destroy, based on NIST SP 800-88.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-4-Flash-Drive-Sanitization/Media%20Sanitization%20Report%20NIST%20SP%20800-88%20Applied%20to%20USB%20Flash%20Drives%20(2).pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Sanitization Report →
-              </a>
-            </div>
-          </article>
-
-          <!-- Activity 05 -->
-
-          <article class="project-card">
-            <span class="project-tag">DIGITAL FORENSICS</span>
-            <h3>Zero Sectors Manipulation</h3>
-            <p>
-              Analysis of zero-filled sectors, their impact on digital
-              evidence, and forensic examination considerations.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-5-Zero-Sector/Zero%20Sectors.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Zero Sectors Report →
-              </a>
-
-              <a class="project-link"
-                href="Activity-5-Zero-Sector/Zero%20Sectors%20Digital%20Forensics%20Presentation_compressed.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Presentation →
-              </a>
-            </div>
-          </article>
-
-          <!-- Activity 06 -->
-
-          <article class="project-card">
-            <span class="project-tag">RESEARCH & VISUALIZATION</span>
-            <h3>Digital Forensics Mind Maps</h3>
-            <p>
-              Research and visual organization of digital forensics
-              concepts through comparative mind-mapping tools.
-            </p>
-
-            <div class="project-links">
-              <a class="project-link"
-                href="Activity-6-Mind-Maps/Mindmaps.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Mind Maps →
-              </a>
-
-              <a class="project-link"
-                href="Activity-6-Mind-Maps/AI%20Mind-Mapping%20Tools%20Comparison_compressed.pdf"
-                target="_blank" rel="noopener noreferrer">
-                View Tools Comparison →
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Training Section -->
-
-    <section class="training" id="training">
-      <div class="container">
-
-        <div class="section-label">CONTINUOUS LEARNING</div>
-        <h2 class="section-title">Training & Development</h2>
-
-        <p class="section-description">
-          Selected training programs and academic development activities.
+        <p>
+          I believe in continuous learning, evidence-based analysis,
+          and developing practical skills through real technical work.
         </p>
-
-        <div class="training-list">
-
-          <div class="training-item">
-            <strong>CCNA Training</strong>
-            <span>Cisco Networking Academy</span>
-          </div>
-
-          <div class="training-item">
-            <strong>Telecommunications Training</strong>
-            <span>Communications Department, Suez Canal Authority</span>
-          </div>
-
-          <div class="training-item">
-            <strong>AWS Academy Cloud Foundations</strong>
-            <span>Amazon Web Services Academy</span>
-          </div>
-
-          <div class="training-item">
-            <strong>AWS Academy Cloud Networking</strong>
-            <span>Amazon Web Services Academy</span>
-          </div>
-
-          <div class="training-item">
-            <strong>Python Programming</strong>
-            <span>Huawei Academy</span>
-          </div>
-
-          <div class="training-item">
-            <strong>Cybersecurity Training</strong>
-            <span>ICT Hub</span>
-          </div>
-
-          <div class="training-item">
-            <strong>Digital Forensics & Electronic Criminal Evidence</strong>
-            <span>Egyptian Society for Political Economy, Statistics and Legislation</span>
-          </div>
-
-        </div>
       </div>
-    </section>
 
-    <!-- Contact Section -->
-
-    <section id="contact">
-      <div class="container">
-
-        <div class="section-label">LET'S CONNECT</div>
-        <h2 class="section-title">Get in touch.</h2>
-
-        <div class="contact-box">
-
-          <h3>Interested in cybersecurity and digital forensics?</h3>
-
-          <p>
-            I welcome opportunities to learn, collaborate,
-            and develop my skills in cybersecurity.
-          </p>
-
-          <div class="contact-links">
-
-            <a class="btn btn-primary"
-              href="https://github.com/hagermo342005-lan"
-              target="_blank" rel="noopener noreferrer">
-              GitHub Profile
-            </a>
-
-            <a class="btn btn-outline"
-              href="https://github.com/hagermo342005-lan/Hager-Mohamed-Portfolio"
-              target="_blank" rel="noopener noreferrer">
-              Portfolio Repository
-            </a>
-
-          </div>
-        </div>
+      <div class="about-card">
+        <h3>Academic Background</h3>
+        <p><strong>University:</strong> Egyptian Russian University</p>
+        <p><strong>Faculty:</strong> Faculty of Artificial Intelligence</p>
+        <p><strong>Department:</strong> Cyber Security</p>
+        <p><strong>Field:</strong> Digital Forensics & Cybersecurity</p>
+        <p><strong>Academic Year:</strong> 2026–2027</p>
       </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-
-  <footer>
-    <div class="container">
-      © 2026 Hager Mohamed · Cybersecurity Portfolio
-      <br>
-      Built with HTML, CSS & JavaScript
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- JavaScript -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-label">TECHNICAL EXPERTISE</div>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <p class="section-description">
+      Tools and technologies explored through coursework,
+      training, and academic practice.
+    </p>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="number">01</span>
+        <h3>Programming</h3>
+        <p>Python, HTML, CSS, JavaScript</p>
+      </div>
+      <div class="skill-card">
+        <span class="number">02</span>
+        <h3>Digital Forensics</h3>
+        <p>Autopsy, FTK Imager, ExifTool</p>
+      </div>
+      <div class="skill-card">
+        <span class="number">03</span>
+        <h3>Network Security</h3>
+        <p>Wireshark, Nmap, Cisco Networking</p>
+      </div>
+      <div class="skill-card">
+        <span class="number">04</span>
+        <h3>Web Security</h3>
+        <p>Burp Suite, Web Application Security Fundamentals</p>
+      </div>
+      <div class="skill-card">
+        <span class="number">05</span>
+        <h3>Operating Systems</h3>
+        <p>Linux, Windows, Command Line Fundamentals</p>
+      </div>
+      <div class="skill-card">
+        <span class="number">06</span>
+        <h3>Cloud Computing</h3>
+        <p>AWS Academy Cloud Foundations & Networking</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('active');
+<section id="projects">
+  <div class="container">
+    <div class="section-label">SELECTED WORK</div>
+    <h2 class="section-title">Academic Projects</h2>
+    <p class="section-description">
+      A collection of academic investigations, technical exercises,
+      and research-based projects.
+    </p>
 
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
+    <div class="projects-grid">
 
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+      <article class="project-card">
+        <span class="project-tag">DIGITAL FORENSICS</span>
+        <h3>NICE Framework Analysis</h3>
+        <p>
+          Analysis of Digital Forensics work roles, Knowledge,
+          Skills, Tasks, and cybersecurity workforce competencies.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(1)">
+            Read Activity 01 →
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-tag">FORENSIC EXAMINATION</span>
+        <h3>Image & Video Analysis</h3>
+        <p>
+          Practical examination of image and video metadata
+          using Autopsy and ExifTool, with documented findings.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(2)">
+            Read Activity 02 →
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-tag">INCIDENT INVESTIGATION</span>
+        <h3>Digital Billboard Investigation</h3>
+        <p>
+          Research-based investigation of a reported digital
+          billboard incident, including evidence identification,
+          preservation planning, and technical hypotheses.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(3)">
+            Read Activity 03 →
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-tag">DATA SANITIZATION</span>
+        <h3>Flash Drive Sanitization</h3>
+        <p>
+          Review of secure data sanitization methods, including
+          Clear, Purge, and Destroy, based on NIST SP 800-88.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(4)">
+            Read Activity 04 →
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-tag">DIGITAL FORENSICS</span>
+        <h3>Zero Sectors</h3>
+        <p>
+          Understanding zero-filled sectors, their relevance
+          to digital forensics, and evidence examination considerations.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(5)">
+            Read Activity 05 →
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-tag">RESEARCH & VISUALIZATION</span>
+        <h3>Digital Forensics Mind Maps</h3>
+        <p>
+          Research and visual organization of digital forensics
+          concepts through mind maps and AI mind-mapping tools.
+        </p>
+        <div class="project-links">
+          <button class="project-link" onclick="openActivity(6)">
+            Read Activity 06 →
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="training" id="training">
+  <div class="container">
+    <div class="section-label">CONTINUOUS LEARNING</div>
+    <h2 class="section-title">Training & Development</h2>
+    <p class="section-description">
+      Selected training programs and academic development activities.
+    </p>
+
+    <div class="training-list">
+      <div class="training-item">
+        <strong>CCNA Training</strong>
+        <span>Cisco Networking Academy</span>
+      </div>
+      <div class="training-item">
+        <strong>Telecommunications Training</strong>
+        <span>Communications Department, Suez Canal Authority</span>
+      </div>
+      <div class="training-item">
+        <strong>AWS Academy Cloud Foundations</strong>
+        <span>Amazon Web Services Academy</span>
+      </div>
+      <div class="training-item">
+        <strong>AWS Academy Cloud Networking</strong>
+        <span>Amazon Web Services Academy</span>
+      </div>
+      <div class="training-item">
+        <strong>Python Programming</strong>
+        <span>Huawei Academy</span>
+      </div>
+      <div class="training-item">
+        <strong>Cybersecurity Training</strong>
+        <span>ICT Hub</span>
+      </div>
+      <div class="training-item">
+        <strong>Digital Forensics & Electronic Criminal Evidence</strong>
+        <span>Egyptian Society for Political Economy, Statistics and Legislation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">LET'S CONNECT</div>
+    <h2 class="section-title">Get in touch.</h2>
+
+    <div class="contact-box">
+      <h3>Interested in cybersecurity and digital forensics?</h3>
+      <p>
+        I welcome opportunities to learn, collaborate,
+        and develop my skills in cybersecurity.
+      </p>
+
+      <div class="contact-links">
+        <a class="btn btn-primary"
+          href="https://github.com/hagermo342005-lan"
+          target="_blank" rel="noopener noreferrer">
+          GitHub Profile
+        </a>
+
+        <a class="btn btn-outline"
+          href="https://github.com/hagermo342005-lan/Hager-Mohamed-Portfolio"
+          target="_blank" rel="noopener noreferrer">
+          Portfolio Repository
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- ACTIVITY DETAILS: ALL INSIDE THE SAME HTML FILE -->
+
+<div id="activityPage">
+  <div class="activity-container">
+    <button class="back-button" onclick="showHome()">
+      ← Back to Portfolio
+    </button>
+    <div id="activityContent"></div>
+    <button class="back-button" onclick="showHome()">
+      ← Back to All Activities
+    </button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Hager Mohamed · Cybersecurity Portfolio
+    <br>
+    Built with HTML, CSS & JavaScript
+  </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+
+/* ACTIVITY CONTENT */
+
+const activities = {
+
+1: {
+  title: "NICE Framework Analysis",
+  category: "DIGITAL FORENSICS · ACTIVITY 01",
+  subtitle: "Digital Forensics Workforce Analysis Based on the NICE Cybersecurity Workforce Framework.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "The NICE Cybersecurity Workforce Framework provides a structured way to describe cybersecurity work. It organizes cybersecurity activities into work roles, tasks, knowledge, and skills.",
+        "This activity focuses on analyzing digital forensics-related workforce roles and identifying the knowledge and skills required to perform digital forensic investigations effectively.",
+        "Digital forensics is an important cybersecurity discipline because it helps investigators identify, preserve, examine, and interpret digital evidence in a systematic and reliable manner."
+      ]
+    },
+    {
+      title: "2. Objectives",
+      bullets: [
+        "Understand the structure and purpose of the NICE Framework.",
+        "Identify work roles related to digital forensics.",
+        "Analyze the knowledge and skills required for each role.",
+        "Identify competency gaps in digital forensic investigations.",
+        "Understand the tools and technical abilities needed by investigators.",
+        "Connect cybersecurity workforce requirements with practical forensic investigation stages."
+      ]
+    },
+    {
+      title: "3. Methodology and Analysis",
+      paragraphs: [
+        "The activity involved reviewing selected NICE work roles and analyzing their related Knowledge, Skills, and Tasks (KSTs). The analysis focused on the main stages of a digital forensic investigation.",
+        "The reviewed material was organized according to forensic phases to understand which competencies are most important throughout the investigation lifecycle."
+      ],
+      subheading: "Selected Work Roles",
+      bullets: [
+        "Digital Forensics – PD-WRL-002: Supports the examination and analysis of digital evidence.",
+        "Digital Evidence Analysis – IN-WRL-002: Focuses on analyzing digital evidence to identify relevant information.",
+        "Cybercrime Investigation – IN-WRL-001: Supports investigations involving cybercrime activities.",
+        "Related areas included Incident Response and Insider Threat Analysis."
+      ]
+    },
+    {
+      title: "4. Knowledge, Skills, and Tasks Analysis",
+      paragraphs: [
+        "A total of 39 KST statements were reviewed and distributed across the main forensic investigation phases."
+      ],
+      bullets: [
+        "Acquisition: 9 statements.",
+        "Preservation: 7 statements.",
+        "Analysis: 7 statements.",
+        "Legal considerations: 6 statements.",
+        "Examination: 5 statements.",
+        "Reporting: 3 statements.",
+        "Identification: 2 statements."
+      ],
+      highlight: "Acquisition and Preservation together represented approximately 41% of the reviewed KST statements, highlighting the importance of collecting and protecting digital evidence correctly."
+    },
+    {
+      title: "5. Tools and Technical Skills",
+      paragraphs: [
+        "Digital forensic professionals use specialized tools to acquire, preserve, examine, and analyze digital evidence."
+      ],
+      bullets: [
+        "Autopsy: Digital forensic investigation and disk analysis.",
+        "FTK Imager: Creating forensic images and examining evidence.",
+        "Volatility: Memory forensics and RAM analysis.",
+        "Wireshark: Network traffic analysis.",
+        "SHA-256: Hashing to help verify evidence integrity.",
+        "Write Blockers: Preventing modifications to original storage media during acquisition."
+      ]
+    },
+    {
+      title: "6. Results and Findings",
+      paragraphs: [
+        "The analysis showed that digital forensics requires a combination of technical knowledge, investigation skills, legal awareness, and accurate documentation."
+      ],
+      bullets: [
+        "Evidence acquisition and preservation are essential investigation stages.",
+        "Investigators need practical experience with forensic tools.",
+        "Evidence integrity must be maintained throughout the investigation.",
+        "Legal procedures and reporting are important for the reliability and admissibility of evidence.",
+        "Identifying competency gaps can help guide professional training."
+      ]
+    },
+    {
+      title: "7. Conclusion",
+      paragraphs: [
+        "This activity demonstrated how the NICE Framework can be used to understand digital forensics job roles and their required competencies.",
+        "The analysis emphasized the importance of acquisition, preservation, technical examination, legal awareness, and professional reporting. It also showed that continuous training is necessary to develop the skills required for effective digital forensic investigations."
+      ]
+    }
+  ],
+  documents: [
+    ["Activity Report", "Activity-1-NICE-Framework/Activity-1-NICE-FrameworkReport.pdf"],
+    ["KST Analysis Image", "Activity-1-NICE-Framework/KST-Analysis-Evidence-Lifecycle.png"],
+    ["Presentation Folder", "Activity-1-NICE-Framework/Presentation/"],
+    ["Supporting Materials Folder", "Activity-1-NICE-Framework/Supporting-Materials/"]
+  ]
+},
+
+2: {
+  title: "Image & Video Digital Forensics",
+  category: "FORENSIC EXAMINATION · ACTIVITY 02",
+  subtitle: "Practical examination of picture and video files using metadata analysis and digital forensic tools.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "Digital forensics is the process of identifying, collecting, examining, and analyzing digital evidence while maintaining its integrity.",
+        "Image and video files may contain metadata that provides useful information about the file, its technical properties, and sometimes its creation or modification history.",
+        "This activity focuses on examining picture and video files to understand how metadata can support a digital forensic investigation."
+      ]
+    },
+    {
+      title: "2. Objectives",
+      bullets: [
+        "Understand the role of metadata in digital investigations.",
+        "Examine image and video file properties.",
+        "Use forensic tools to inspect digital files.",
+        "Identify useful metadata fields and their forensic value.",
+        "Document findings and understand the limitations of metadata analysis."
+      ]
+    },
+    {
+      title: "3. Tools Used",
+      bullets: [
+        "ExifTool 13.59: Used to extract and inspect metadata from digital files.",
+        "Autopsy 4.23.1: Used as a digital forensic examination platform.",
+        "The tools support file examination and help organize information that may be relevant to an investigation."
+      ]
+    },
+    {
+      title: "4. Video File Analysis",
+      paragraphs: [
+        "The video examination focused on inspecting the MP4 file and reviewing its available metadata.",
+        "Metadata analysis can reveal technical properties such as file format, encoding information, duration, dimensions, and other fields when they are available in the examined file.",
+        "These properties help an investigator understand the file and document its characteristics."
+      ],
+      bullets: [
+        "Identify the video file format.",
+        "Inspect available technical metadata.",
+        "Review the information exposed by the analysis tool.",
+        "Record relevant observations for the forensic report."
+      ]
+    },
+    {
+      title: "5. Picture File Analysis",
+      paragraphs: [
+        "The picture examination focused on a JPEG image and its available metadata.",
+        "Image metadata may contain information such as file format, dimensions, timestamps, camera information, and other technical fields depending on the image and whether metadata is present."
+      ],
+      bullets: [
+        "Identify the image file format.",
+        "Inspect available JPEG metadata.",
+        "Review the extracted properties.",
+        "Document the information that may support further investigation."
+      ]
+    },
+    {
+      title: "6. Results and Findings",
+      paragraphs: [
+        "The activity demonstrated how metadata examination can provide useful technical information about image and video files.",
+        "The usefulness of the findings depends on the metadata actually available in each file. Missing metadata does not automatically indicate suspicious activity."
+      ],
+      bullets: [
+        "ExifTool can extract a wide range of metadata fields.",
+        "Autopsy provides a forensic environment for examining digital evidence.",
+        "Metadata can support file identification and investigation timelines when its reliability is established.",
+        "Metadata should be interpreted alongside other evidence rather than treated as conclusive proof on its own.",
+        "The original files should be preserved and their integrity documented."
+      ],
+      highlight: "Metadata is valuable investigative information, but it does not independently prove who created a file, whether a timestamp is accurate, or whether a file has been manipulated."
+    },
+    {
+      title: "7. Conclusion",
+      paragraphs: [
+        "This activity provided practical experience in examining picture and video files using digital forensic tools.",
+        "It highlighted the importance of metadata extraction, careful documentation, and cautious interpretation of forensic findings. Combining metadata with other digital evidence provides a stronger basis for investigation."
+      ]
+    }
+  ],
+  documents: [
+    ["Video File Analysis Report", "Activity-2-Digital-Forensics/Video-File-Analysis.pdf"],
+    ["Picture File Analysis Report", "Activity-2-Digital-Forensics/Picture-File-Analysis.pdf"]
+  ]
+},
+
+3: {
+  title: "Digital Billboard Investigation",
+  category: "INCIDENT INVESTIGATION · ACTIVITY 03",
+  subtitle: "Digital forensic investigation of digital billboard advertisements in 6th of October District.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "Digital billboards are electronic display systems used to present advertisements and public information. Their operation depends on digital content, display controllers, software, network connectivity, and administrative access.",
+        "A security incident involving a digital billboard may require a forensic investigation to understand what happened, identify possible evidence sources, and preserve relevant information.",
+        "This activity examines a reported digital billboard investigation scenario in 6th of October District on 29 October 2026."
+      ]
+    },
+    {
+      title: "2. Investigation Objectives",
+      bullets: [
+        "Identify potential digital evidence sources related to the billboard system.",
+        "Understand the investigation process for a digital advertising incident.",
+        "Develop an evidence collection and preservation approach.",
+        "Establish the importance of Chain of Custody documentation.",
+        "Organize possible events into a timeline.",
+        "Identify technical questions that require further investigation."
+      ]
+    },
+    {
+      title: "3. Investigation Scope and Methodology",
+      paragraphs: [
+        "The investigation approach considers the digital billboard as part of a larger technical environment. The display itself may be connected to a media player, control software, administrator accounts, storage, and network infrastructure.",
+        "A structured forensic methodology helps investigators identify relevant sources, preserve evidence, examine available records, and document their conclusions."
+      ],
+      subheading: "Potential Evidence Sources",
+      bullets: [
+        "Digital billboard controller and media player.",
+        "Stored advertisement files and media content.",
+        "System logs and application logs.",
+        "Administrator accounts and access records.",
+        "Network devices and relevant network logs.",
+        "USB devices or other external storage, if relevant.",
+        "Available CCTV footage and witness information."
+      ]
+    },
+    {
+      title: "4. Evidence Preservation and Chain of Custody",
+      paragraphs: [
+        "Evidence must be handled carefully to reduce the risk of modification, loss, or contamination.",
+        "Chain of Custody documentation records the identification, collection, transfer, storage, and examination of each evidence item. It helps demonstrate how evidence was handled throughout the investigation."
+      ],
+      bullets: [
+        "Assign a unique identifier to each evidence item.",
+        "Record the source, date, time, and person responsible for collection.",
+        "Document the condition of the evidence.",
+        "Use appropriate forensic acquisition procedures.",
+        "Calculate and record cryptographic hashes when applicable.",
+        "Maintain secure evidence storage and document every transfer."
+      ]
+    },
+    {
+      title: "5. Timeline and Investigation Process",
+      paragraphs: [
+        "A forensic timeline can help organize relevant events and compare information from different evidence sources.",
+        "Potential timeline entries may include system log events, administrator access, content upload records, configuration changes, and network activity. Each event should be linked to its source and assessed for timestamp reliability."
+      ],
+      bullets: [
+        "Identify the incident and define the investigation scope.",
+        "Identify potential evidence sources.",
+        "Preserve relevant devices, files, and records.",
+        "Acquire evidence using appropriate forensic procedures.",
+        "Examine available artifacts and compare timestamps.",
+        "Document findings, limitations, and outstanding questions."
+      ]
+    },
+    {
+      title: "6. Results and Expected Findings",
+      paragraphs: [
+        "The activity provides an investigation framework for understanding a digital billboard incident and identifying the records that may help explain it.",
+        "The actual cause of an incident cannot be confirmed without examining authentic system images, logs, and other independently collected evidence."
+      ],
+      bullets: [
+        "System and application logs may help establish relevant activity.",
+        "Access records may help identify accounts used to manage the system.",
+        "Stored media files may help establish which content was available.",
+        "Network records may provide context about remote access or communication.",
+        "A documented Chain of Custody supports evidence reliability."
+      ],
+      highlight: "Investigation hypotheses and possible evidence sources must not be presented as confirmed forensic findings unless they are supported by examined evidence."
+    },
+    {
+      title: "7. Conclusion",
+      paragraphs: [
+        "This activity demonstrates the importance of a structured digital forensic investigation when dealing with digital advertising systems.",
+        "Identifying evidence sources, preserving records, maintaining Chain of Custody, and creating a reliable timeline are essential steps. Further technical examination is required before drawing definitive conclusions about the incident."
+      ]
+    }
+  ],
+  documents: [
+    ["Digital Forensic Investigation Report", "Activity-3-Advertisement-Investigation/Activity%203%20Digital%20Forensic%20Investigation%20.pdf"],
+    ["Investigation Presentation", "Activity-3-Advertisement-Investigation/Activity-3-Investigation-Presentation.pdf"],
+    ["Supporting Materials Folder", "Activity-3-Advertisement-Investigation/Supporting-Materials/"]
+  ]
+},
+
+4: {
+  title: "Flash Drive Sanitization",
+  category: "DATA SANITIZATION · ACTIVITY 04",
+  subtitle: "Media Sanitization Report: NIST SP 800-88 Applied to USB Flash Drives.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "Media sanitization is the process of making access to data on a storage device infeasible for a given level of effort.",
+        "USB flash drives are widely used to store and transfer information. When a device is no longer needed, sensitive data must be handled appropriately to reduce the risk of unauthorized recovery.",
+        "This activity examines media sanitization principles based on NIST SP 800-88 Rev. 2, with particular attention to the characteristics of flash storage."
+      ]
+    },
+    {
+      title: "2. Objectives",
+      bullets: [
+        "Understand the purpose of media sanitization.",
+        "Study the Clear, Purge, and Destroy methods.",
+        "Understand the challenges of sanitizing NAND flash memory.",
+        "Examine wear leveling and over-provisioning.",
+        "Understand verification and validation.",
+        "Relate sanitization methods to the security of USB flash drives."
+      ]
+    },
+    {
+      title: "3. NIST SP 800-88 Sanitization Methods",
+      paragraphs: [
+        "NIST SP 800-88 provides guidance for selecting and applying media sanitization techniques according to the sensitivity of the information and the intended disposition of the media."
+      ],
+      subheading: "Clear",
+      paragraphs2: [
+        "Clear applies logical techniques to sanitize user-addressable storage locations. It is intended to protect against ordinary, non-invasive recovery methods."
+      ],
+      bullets: [
+        "Purge: Uses stronger techniques intended to make data recovery infeasible even with advanced laboratory techniques, where supported by the device.",
+        "Destroy: Physically destroys the media so that it cannot be reused and data recovery is infeasible."
+      ]
+    },
+    {
+      title: "4. Challenges of NAND Flash Memory",
+      paragraphs: [
+        "USB flash drives commonly use NAND flash memory. Unlike traditional magnetic storage, flash memory manages physical storage internally through a controller.",
+        "This internal management creates challenges when attempting to overwrite every physical location that may have previously stored data."
+      ],
+      bullets: [
+        "Wear Leveling: Distributes write and erase operations across memory cells to extend device lifetime.",
+        "Over-Provisioning: Reserves additional storage capacity for internal management.",
+        "Bad Block Remapping: Replaces unreliable memory blocks with spare blocks.",
+        "Controller Management: The device controller determines how logical addresses map to physical memory locations."
+      ],
+      highlight: "Overwriting the visible logical address space may not guarantee that every previous physical copy of data has been sanitized."
+    },
+    {
+      title: "5. Sanitization Techniques",
+      paragraphs: [
+        "The appropriate technique depends on device capabilities, the sensitivity of the data, and the sanitization outcome required."
+      ],
+      bullets: [
+        "Overwriting: Writes new data to addressable locations. Its effectiveness may be limited on flash storage because of internal management.",
+        "Cryptographic Erase: When properly implemented, sanitization can be achieved by securely removing the cryptographic keys needed to decrypt encrypted data.",
+        "Physical Destruction: A method for situations where the media must not be reused and a suitable technical sanitization method is unavailable."
+      ]
+    },
+    {
+      title: "6. Verification and Validation",
+      paragraphs: [
+        "Verification and validation are important parts of the sanitization process.",
+        "Verification checks whether the selected sanitization technique completed successfully. Validation considers whether the chosen method and outcome are appropriate for the information sensitivity and intended use."
+      ],
+      bullets: [
+        "Confirm the device identity and selected sanitization method.",
+        "Review the device's supported sanitization capabilities.",
+        "Record the process and its outcome.",
+        "Document any errors or limitations.",
+        "Determine whether the result meets the required security level."
+      ]
+    },
+    {
+      title: "7. Results and Findings",
+      bullets: [
+        "Clear, Purge, and Destroy provide different levels and outcomes of sanitization.",
+        "Flash memory architecture makes simple overwriting less reliable as a universal sanitization approach.",
+        "Wear leveling and over-provisioning can complicate complete data removal.",
+        "Cryptographic Erase may be appropriate when encryption and key management are correctly implemented.",
+        "The selected method should be supported by the device and documented."
+      ]
+    },
+    {
+      title: "8. Conclusion",
+      paragraphs: [
+        "This activity demonstrated that secure sanitization of USB flash drives requires understanding both the sanitization standard and the technical characteristics of flash memory.",
+        "Selecting a method based on the device, data sensitivity, and intended outcome is essential. Verification, validation, and proper documentation help ensure that sanitization is performed responsibly."
+      ]
+    }
+  ],
+  documents: [
+    ["Media Sanitization Report", "Activity-4-Flash-Drive-Sanitization/Media%20Sanitization%20Report%20NIST%20SP%20800-88%20Applied%20to%20USB%20Flash%20Drives%20(2).pdf"],
+    ["NIST SP 800-88 Rev. 2", "https://csrc.nist.gov/pubs/sp/800/88/r2/final"]
+  ]
+},
+
+5: {
+  title: "Zero Sectors",
+  category: "DIGITAL FORENSICS · ACTIVITY 05",
+  subtitle: "Understanding Zero-Filled Sectors and Their Relevance to Digital Forensic Investigations.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "Digital storage devices organize data into addressable units called sectors. During forensic examination, investigators may encounter sectors containing only zero values. These are commonly described as zero-filled sectors or zero sectors.",
+        "Examining these sectors can help investigators understand the state of a storage device and identify areas that may require further analysis.",
+        "The presence of zero-filled sectors should be interpreted carefully and in the context of the storage layout and acquisition process."
+      ]
+    },
+    {
+      title: "2. Objectives",
+      bullets: [
+        "Understand what a sector is in digital storage.",
+        "Understand the meaning of zero-filled sectors.",
+        "Explore their relevance to digital forensic investigations.",
+        "Recognize the importance of disk layout and file system context.",
+        "Document observations and understand the limitations of interpretation."
+      ]
+    },
+    {
+      title: "3. What Are Zero Sectors?",
+      paragraphs: [
+        "A sector is a logical unit used to address storage space on a device. A zero-filled sector is a sector whose examined contents consist of zero-valued bytes.",
+        "Zero-filled sectors can appear in different situations, including unused or unallocated areas, initialized storage, sanitization processes, or other storage-management operations."
+      ],
+      highlight: "A sector containing zeros does not automatically prove that data was intentionally deleted or destroyed."
+    },
+    {
+      title: "4. Relevance to Digital Forensics",
+      paragraphs: [
+        "Zero-filled sectors may be relevant when examining a disk image, investigating data loss, or evaluating the state of a storage device.",
+        "Investigators should compare the observed sectors with the file system structure, partition layout, acquisition method, and surrounding artifacts."
+      ],
+      bullets: [
+        "Identify the location and range of zero-filled sectors.",
+        "Determine whether the sectors are within allocated or unallocated space.",
+        "Examine surrounding sectors and relevant file system metadata.",
+        "Compare the findings with available disk images or earlier evidence.",
+        "Document the acquisition method and any limitations."
+      ]
+    },
+    {
+      title: "5. Forensic Examination Considerations",
+      paragraphs: [
+        "The interpretation of zero-filled sectors depends on several technical factors. A forensic examiner should avoid drawing conclusions from the byte pattern alone."
+      ],
+      bullets: [
+        "Storage Layout: Understand partitions, volumes, and logical sector addresses.",
+        "File System Context: Determine whether the sectors belong to allocated files, unallocated space, or file system structures.",
+        "Acquisition Method: Understand whether the image was acquired logically or physically and whether any areas were excluded.",
+        "Device Behavior: Consider how the storage device and its controller manage data.",
+        "Supporting Evidence: Review logs, metadata, file system artifacts, and other relevant evidence."
+      ]
+    },
+    {
+      title: "6. Results and Findings",
+      paragraphs: [
+        "The activity focuses on understanding the concept of zero sectors and their possible forensic significance.",
+        "Zero-filled sectors can be observed for multiple reasons. Their meaning cannot be established without considering the surrounding technical evidence."
+      ],
+      bullets: [
+        "Zero-filled sectors describe a pattern of bytes, not a complete explanation of what happened.",
+        "Their location within the storage layout is important.",
+        "The acquisition method may affect what the examiner observes.",
+        "Additional artifacts are required to support conclusions about deletion or sanitization.",
+        "Careful documentation improves the reliability of the examination."
+      ],
+      highlight: "Zero-filled sectors alone are not sufficient evidence of intentional data destruction. Conclusions require supporting artifacts and a clear understanding of the device and acquisition process."
+    },
+    {
+      title: "7. Conclusion",
+      paragraphs: [
+        "This activity introduced zero-filled sectors and explained why they may be relevant during digital forensic examinations.",
+        "It emphasized that forensic interpretation requires context, careful examination, and supporting evidence. Investigators should document what they observe without assuming that a zero-filled sector proves a particular action."
+      ]
+    }
+  ],
+  documents: [
+    ["Zero Sectors Report", "Activity-5-Zero-Sector/Zero%20Sectors.pdf"],
+    ["Digital Forensics Presentation", "Activity-5-Zero-Sector/Zero%20Sectors%20Digital%20Forensics%20Presentation_compressed.pdf"]
+  ]
+},
+
+6: {
+  title: "Digital Forensics Mind Maps",
+  category: "RESEARCH & VISUALIZATION · ACTIVITY 06",
+  subtitle: "Mind Maps and Comparison of AI Mind-Mapping Tools.",
+  sections: [
+    {
+      title: "1. Introduction",
+      paragraphs: [
+        "Mind maps are visual tools used to organize information around a central topic. They show relationships between concepts and help break complex subjects into smaller connected ideas.",
+        "In cybersecurity and digital forensics, mind maps can help organize investigation stages, technical concepts, evidence sources, and related procedures.",
+        "This activity focuses on mind mapping and exploring AI-powered tools that can support the creation and organization of visual knowledge."
+      ]
+    },
+    {
+      title: "2. Objectives",
+      bullets: [
+        "Understand the concept and purpose of mind maps.",
+        "Organize digital forensics topics visually.",
+        "Identify relationships between related concepts.",
+        "Explore AI-powered mind-mapping tools.",
+        "Compare tools based on their features and usefulness.",
+        "Improve information organization and presentation."
+      ]
+    },
+    {
+      title: "3. Mind Maps in Digital Forensics",
+      paragraphs: [
+        "Digital forensic investigations involve multiple connected stages and technical activities. A mind map can place the main investigation topic at the center and connect it to related areas."
+      ],
+      bullets: [
+        "Identification: Recognizing potential sources of digital evidence.",
+        "Collection and Acquisition: Obtaining evidence using appropriate procedures.",
+        "Preservation: Protecting evidence integrity.",
+        "Examination: Extracting relevant information from digital artifacts.",
+        "Analysis: Interpreting findings and connecting evidence.",
+        "Reporting: Documenting methods, observations, and conclusions."
+      ]
+    },
+    {
+      title: "4. AI Mind-Mapping Tools",
+      paragraphs: [
+        "AI-powered mind-mapping tools can help users generate initial structures, organize ideas, summarize topics, and create visual connections.",
+        "The usefulness of each tool depends on its features, output quality, editing options, export formats, ease of use, and available pricing or access restrictions."
+      ],
+      bullets: [
+        "Idea Generation: Suggesting related topics and subtopics.",
+        "Automatic Organization: Arranging ideas into structured branches.",
+        "Editing: Allowing users to modify and refine the generated map.",
+        "Collaboration: Supporting shared work when available.",
+        "Export Options: Saving or sharing the final mind map in supported formats."
+      ]
+    },
+    {
+      title: "5. Comparison Considerations",
+      paragraphs: [
+        "When comparing AI mind-mapping tools, it is important to evaluate them using consistent criteria rather than relying only on their appearance."
+      ],
+      bullets: [
+        "Ease of Use: How quickly a user can create and edit a map.",
+        "AI Features: Whether the tool can generate, summarize, or reorganize ideas.",
+        "Customization: Availability of layouts, colors, icons, and formatting.",
+        "Collaboration: Options for working with other users.",
+        "Export and Sharing: Available file formats and sharing options.",
+        "Cost and Access: Free features, subscription requirements, and limitations."
+      ]
+    },
+    {
+      title: "6. Results and Findings",
+      paragraphs: [
+        "Mind maps provide a clear visual structure for complex information and can help students organize digital forensics concepts.",
+        "AI tools may reduce the time needed to create an initial structure, but their generated content should always be reviewed and corrected."
+      ],
+      bullets: [
+        "Visual organization can make complex topics easier to understand.",
+        "Mind maps can show connections between investigation stages.",
+        "AI-generated suggestions can support brainstorming and initial organization.",
+        "Human review is necessary to verify technical accuracy.",
+        "The best tool depends on the user's requirements and available features."
+      ],
+      highlight: "AI-generated mind maps should be treated as drafts. Technical terms, relationships, and investigation procedures must be checked before using the final result."
+    },
+    {
+      title: "7. Conclusion",
+      paragraphs: [
+        "This activity demonstrated the value of mind maps as a method for organizing and presenting digital forensics knowledge.",
+        "It also highlighted how AI-powered tools can support idea generation and visual organization. Selecting a suitable tool requires considering usability, accuracy, customization, collaboration, and export capabilities."
+      ]
+    }
+  ],
+  documents: [
+    ["Mind Maps PDF", "Activity-6-Mind-Maps/Mindmaps.pdf"],
+    ["AI Mind-Mapping Tools Comparison", "Activity-6-Mind-Maps/AI%20Mind-Mapping%20Tools%20Comparison_compressed.pdf"]
+  ]
+}
+
+};
+
+/* RENDER ACTIVITY DETAILS */
+
+function openActivity(number) {
+  const activity = activities[number];
+
+  if (!activity) return;
+
+  const home = document.getElementById('homeContent');
+  const page = document.getElementById('activityPage');
+  const content = document.getElementById('activityContent');
+
+  let html = `
+    <div class="activity-hero">
+      <div class="activity-number">${activity.category}</div>
+      <h1>${activity.title}</h1>
+      <p>${activity.subtitle}</p>
+    </div>
+  `;
+
+  activity.sections.forEach(section => {
+    html += `<section class="activity-section"><h2>${section.title}</h2>`;
+
+    if (section.paragraphs) {
+      section.paragraphs.forEach(paragraph => {
+        html += `<p>${paragraph}</p>`;
       });
-    });
-  </script>
+    }
+
+    if (section.subheading) {
+      html += `<h3>${section.subheading}</h3>`;
+    }
+
+    if (section.paragraphs2) {
+      section.paragraphs2.forEach(paragraph => {
+        html += `<p>${paragraph}</p>`;
+      });
+    }
+
+    if (section.bullets) {
+      html += '<ul>';
+      section.bullets.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+      html += '</ul>';
+    }
+
+    if (section.highlight) {
+      html += `<div class="activity-highlight">${section.highlight}</div>`;
+    }
+
+    html += '</section>';
+  });
+
+  html += `
+    <section class="activity-section">
+      <h2>Activity Documents</h2>
+      <p>
+        You can read the activity explanation above, then open the original
+        reports, presentations, and supporting materials below.
+      </p>
+      <div class="document-list">
+  `;
+
+  activity.documents.forEach(document => {
+    html += `
+      <a class="document-link"
+         href="${document[1]}"
+         target="_blank"
+         rel="noopener noreferrer">
+        ${document[0]} ↗
+      </a>
+    `;
+  });
+
+  html += `
+      </div>
+    </section>
+  `;
+
+  content.innerHTML = html;
+
+  home.style.display = 'none';
+  page.style.display = 'block';
+
+  navLinks.classList.remove('active');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  history.pushState({ activity: number }, '', '#activity-' + number);
+}
+
+/* RETURN TO PORTFOLIO */
+
+function showHome() {
+  document.getElementById('homeContent').style.display = 'block';
+  document.getElementById('activityPage').style.display = 'none';
+
+  navLinks.classList.remove('active');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+
+  if (location.hash.startsWith('#activity-')) {
+    history.pushState({}, '', location.pathname + location.search);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* SUPPORT BROWSER BACK BUTTON */
+
+window.addEventListener('popstate', () => {
+  const match = location.hash.match(/^#activity-(\d+)$/);
+
+  if (match) {
+    openActivity(Number(match[1]));
+  } else {
+    document.getElementById('homeContent').style.display = 'block';
+    document.getElementById('activityPage').style.display = 'none';
+  }
+});
+
+/* OPEN ACTIVITY DIRECTLY FROM ITS HASH */
+
+window.addEventListener('DOMContentLoaded', () => {
+  const match = location.hash.match(/^#activity-(\d+)$/);
+
+  if (match) {
+    openActivity(Number(match[1]));
+  }
+});
+</script>
 
 </body>
 </html>

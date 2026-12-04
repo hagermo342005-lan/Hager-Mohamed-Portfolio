@@ -1,43 +1,41 @@
-# Activity 05 — Zero Sectors Manipulation and Its Impact on Digital Forensics
+# Activity 05 – Zero Sectors
+
+[Back to Main Portfolio](https://hagermo342005-lan.github.io/Hager-Mohamed-Portfolio/)
 
 ## Project Overview
-This project explores zero-filled disk sectors and their role in digital forensics, focusing on how disk sector manipulation can affect stored information, file system structures, and digital evidence integrity.
 
-## Objective
-The objective is to understand zero sectors, examine possible methods of disk sector manipulation, and identify how forensic investigators can detect suspicious modifications while preserving evidence integrity.
+This activity focuses on Zero Sectors and their relevance to Digital Forensics. It presents the project documentation and supporting presentation related to the topic.
 
-## Technical Explanation
-The project covers:
+## Project Objectives
 
-- Understanding disk sectors and zero-filled sectors.
-- Difference between Zero Sectors and Sector 0 (MBR).
-- Overwriting existing disk data with zeros.
-- Modifying file system metadata and boot information.
-- Overwriting previously deleted data.
-- Impact of sector manipulation on digital forensic investigations.
-- Examination tools, including FTK Imager, WinHex, Autopsy, and The Sleuth Kit.
-- Detecting possible sector manipulation through forensic imaging, hashing, and sector inspection.
-- Preventive measures, including write blockers and chain of custody.
+- Understand the concept of Zero Sectors.
+- Explore their relevance to digital forensic investigations.
+- Document the activity findings and related materials.
+- Present the topic in a clear and organized format.
 
-## Key Benefits & Skills
-- Understanding low-level disk structures.
-- Developing knowledge of digital evidence integrity.
-- Learning how sector modifications can affect forensic investigations.
-- Understanding hexadecimal data examination.
-- Familiarity with digital forensic investigation tools.
-- Applying evidence preservation and integrity verification principles.
-- Improving technical analysis and documentation skills.
+## Project Documentation
 
-## Conclusion
-Disk sector manipulation can compromise digital evidence by overwriting stored information, modifying file system metadata, or affecting boot structures.
+The following files contain the complete activity materials:
 
-However, the presence of zero-filled sectors does not automatically indicate malicious activity. Investigators must analyze the disk layout, surrounding structures, and available evidence before reaching conclusions.
+- [Zero Sectors – Report (PDF)](./Zero%20Sectors.pdf)
+- [Zero Sectors – Digital Forensics Presentation (PDF)](./Zero%20Sectors%20Digital%20Forensics%20Presentation_compressed.pdf)
 
-This project highlights the importance of forensic imaging, cryptographic hashing, write protection, and accurate documentation in maintaining the reliability of digital evidence.
+## Tools & Technologies
 
-## Documentation
-**Full Report:** Zero-Sector-Analysis.pdf
+- Digital Forensics concepts
+- PDF documentation
+- Presentation materials
 
-**Course:** Digital Forensics
+## Academic Information
 
-**University:** Egyptian Russian University
+**University:** Egyptian Russian University (ERU)  
+**Faculty:** Faculty of Artificial Intelligence  
+**Department:** Cybersecurity
+
+## Project Status
+
+Completed – Academic Digital Forensics Activity.
+
+---
+
+[Back to Main Portfolio](https://hagermo342005-lan.github.io/Hager-Mohamed-Portfolio/)
